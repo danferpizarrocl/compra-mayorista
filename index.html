@@ -303,7 +303,7 @@ td.red{color:var(--bad)}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img src="icon-192.png" alt=""><h1>Mi Super</h1><p id="splash-v">Versión 4.19</p></div>
+<div id="splash" aria-hidden="true"><img src="icon-192.png" alt=""><h1>Mi Super</h1><p id="splash-v">Versión 4.20</p></div>
 
 <div class="wrap">
   <header class="top">
@@ -369,7 +369,7 @@ var IC={
 var ic=function(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'};
 
 /* ---------- estado ---------- */
-var APP_VERSION='4.19';
+var APP_VERSION='4.20';
 var S=null,view='comprar',Q='',FILTER='todos',SORT='add',hOpen=null,SH=null,XL=null,PAYX=null,EDIT=false,XLO=[],SDX=null,CDX=null,HF='todas',HT='mod',HY='todos',HS=null,PST=null,RK='dinero',RKX=false,CM='calc',KG=null,BKX=null,CHSEL=-1,AL=null,LM=null,EX={src:'',sheet:'',sel:[],names:{}};
 function newCart(name,cart,budget){return {id:uid(),name:name,cart:cart||{},budget:budget==null?500000:budget}}
 function fresh(){
@@ -582,7 +582,7 @@ function prodFicha(k){
   if(!rows.length){openOv(head+'<p class="note">Este producto todavía no tiene compras con detalle.</p>');return}
   var n=rows.length,ids={};rows.forEach(function(r){ids[r.id]=1});var nc=Object.keys(ids).length;
   var sp=rows.map(function(r){return r.price}).sort(function(a,b){return a-b});
-  var mn=sp[0],mx=sp[n-1],avg=sp.reduce(function(a,b){return a+b},0)/n,med=n%2?sp[(n-1)/2]:(sp[n/2-1]+sp[n/2])/2;
+  var mn=sp[0],mx=sp[n-1],avg=sp.reduce(function(a,b){return a+b},0)/n;
   var f=rows[0],l=rows[n-1],vp=f.price>0?(l.price-f.price)/f.price*100:null,days=(l.ts-f.ts)/864e5;
   var yy=Math.floor(days/365.25),mm=Math.round((days-yy*365.25)/30.44),span=(yy?yy+(yy===1?' año':' años'):'')+(mm?(yy?' y ':'')+mm+(mm===1?' mes':' meses'):'');if(!span)span='menos de un mes';
   var tot=rows.reduce(function(a,r){return a+r.money},0),units=rows.reduce(function(a,r){return a+r.u},0),paid=rows.reduce(function(a,r){return a+r.paid},0);
@@ -598,7 +598,7 @@ function prodFicha(k){
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"><div><small class="ctx" style="margin:0">Primera · '+esc(fdate(f.ts))+'</small><div><b>'+money(f.price)+'</b></div></div><div><small class="ctx" style="margin:0">Última · '+esc(fdate(l.ts))+'</small><div><b>'+money(l.price)+'</b></div></div></div>'+
     vTxt+chart+'</section>'+
     '<section class="bigc" style="margin-top:12px"><span class="h2l">'+ic('rank')+'Mínimo, medio y máximo</span><div class="allc">'+
-    '<div class="row"><span>Mínimo</span><b>'+money(mn)+'</b></div><div class="row"><span>Promedio</span><b>'+money(Math.round(avg))+'</b></div><div class="row"><span>Mediana</span><b>'+money(Math.round(med))+'</b></div><div class="row"><span>Máximo</span><b>'+money(mx)+'</b></div></div></section>'+
+    '<div class="row"><span>Mínimo</span><b>'+money(mn)+'</b></div><div class="row"><span>Promedio</span><b>'+money(Math.round(avg))+'</b></div><div class="row"><span>Máximo</span><b>'+money(mx)+'</b></div></div></section>'+
     '<section class="bigc" style="margin-top:12px"><span class="h2l">'+ic('wallet')+'Total comprado</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"><div><small class="ctx" style="margin:0">Gastado</small><div><b>'+money(tot)+'</b></div></div><div><small class="ctx" style="margin:0">Unidades</small><div><b>'+grp(units)+'</b></div></div></div><div class="allc">'+
     (dr.length?'<div class="row"><span>Descuento promedio en caja</span><b style="color:var(--lvg)">−'+(dAvg||0).toFixed(1).replace('.',',')+' %</b></div><div class="row"><span>Pagado en caja (estimado)</span><b>'+money(Math.round(paid))+'</b></div>':'')+
     '</div><small>Las compras sin detalle no tienen precio por producto, así que no se cuentan aquí.</small></section>';
